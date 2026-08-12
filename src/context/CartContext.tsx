@@ -38,6 +38,8 @@ type CartContextType = {
     setPaymentMethod: (pm: string) => void;
     lastOrderNo: string;
     setLastOrderNo: (no: string) => void;
+    viewOrderNo: string;
+    setViewOrderNo: (no: string) => void;
     trackStep: number;
     setTrackStep: React.Dispatch<React.SetStateAction<number>>;
 
@@ -82,6 +84,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [deliveryAddress, setDeliveryAddress] = useState("Jl. Melati No. 21, Bandung");
     const [paymentMethod, setPaymentMethod] = useState("QRIS");
     const [lastOrderNo, setLastOrderNo] = useState("");
+    const [viewOrderNo, setViewOrderNo] = useState("");
     const [trackStep, setTrackStep] = useState(1);
 
     // Fetch favorites from Supabase
@@ -460,6 +463,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 setPaymentMethod,
                 lastOrderNo,
                 setLastOrderNo,
+                viewOrderNo,
+                setViewOrderNo,
                 trackStep,
                 setTrackStep,
                 cartCount,

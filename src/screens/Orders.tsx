@@ -10,7 +10,7 @@ import { fmt } from "../utils/format";
 
 export const Orders: React.FC = () => {
     const { nav } = useAppState();
-    const { setLastOrderNo } = useCart();
+    const { setLastOrderNo, setViewOrderNo } = useCart();
     const { user, isGuest } = useAuth();
     const [tab, setTab] = useState<"active" | "history">("active");
 
@@ -108,6 +108,11 @@ export const Orders: React.FC = () => {
         nav("tracking");
     };
 
+    const handleOpenDetail = (orderNo: string) => {
+        setViewOrderNo(orderNo.replace("#", ""));
+        nav("orderDetail");
+    };
+
     return (
         <div className="h-full w-full bg-white flex flex-col pb-20">
             <div className="px-5 pt-5 pb-3 border-b border-[#EEEFF5]">
@@ -176,7 +181,8 @@ export const Orders: React.FC = () => {
                             {activeOrders.map((ord) => (
                                 <div
                                     key={ord.id}
-                                    className="p-4 rounded-2xl border border-[#EEEFF5] bg-white shadow-xs"
+                                    onClick={() => handleOpenDetail(ord.id)}
+                                    className="p-4 rounded-2xl border border-[#EEEFF5] bg-white shadow-xs cursor-pointer active:scale-[0.98] transition-transform"
                                 >
                                     <div className="flex items-center justify-between pb-2 border-b border-[#F4F5F9]">
                                         <span className="font-mono font-bold text-[13px]" style={{ color: NAVY }}>
@@ -197,7 +203,10 @@ export const Orders: React.FC = () => {
                                             {fmt(ord.total)}
                                         </span>
                                         <button
-                                            onClick={() => handleTrackActive(ord.id)}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleTrackActive(ord.id);
+                                            }}
                                             className="px-4 py-2 rounded-xl text-white text-[12px] font-semibold flex items-center gap-1 active:scale-95 transition-transform"
                                             style={{ backgroundColor: NAVY }}
                                         >
@@ -216,7 +225,11 @@ export const Orders: React.FC = () => {
                 ) : (
                     <div className="space-y-3.5">
                         {pastOrders.map((ord) => (
-                            <div key={ord.id} className="p-4 rounded-2xl border border-[#EEEFF5] bg-white">
+                            <div
+                                key={ord.id}
+                                onClick={() => handleOpenDetail(ord.id)}
+                                className="p-4 rounded-2xl border border-[#EEEFF5] bg-white cursor-pointer active:scale-[0.98] transition-transform"
+                            >
                                 <div className="flex items-center justify-between pb-2 border-b border-[#F4F5F9]">
                                     <span className="font-mono text-[12.5px] text-[#8B90A6]">#{ord.id}</span>
                                     <span className="text-[11px] font-medium text-[#8B90A6]">{ord.date}</span>
@@ -232,7 +245,10 @@ export const Orders: React.FC = () => {
                                         {fmt(ord.total)}
                                     </span>
                                     <button
-                                        onClick={() => nav("menu")}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            nav("menu");
+                                        }}
                                         className="px-3.5 py-1.5 rounded-xl bg-[#F4F5F9] text-[12px] font-semibold flex items-center gap-1.5 active:scale-95"
                                         style={{ color: NAVY }}
                                     >

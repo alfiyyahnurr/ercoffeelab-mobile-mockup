@@ -23,6 +23,7 @@ import { Checkout } from "./screens/Checkout";
 import { OrderSuccess } from "./screens/OrderSuccess";
 import { OrderTracking } from "./screens/OrderTracking";
 import { Orders } from "./screens/Orders";
+import { OrderDetail } from "./screens/OrderDetail";
 import { Rewards } from "./screens/Rewards";
 import { StoreLocation } from "./screens/StoreLocation";
 import { Profile } from "./screens/profile/Profile";
@@ -79,8 +80,9 @@ const MainShell: React.FC = () => {
             case "tracking":
                 return <OrderTracking />;
             case "orders":
-            case "orderDetail":
                 return <Orders />;
+            case "orderDetail":
+                return <OrderDetail />;
             case "rewards":
                 return <Rewards />;
             case "store":
