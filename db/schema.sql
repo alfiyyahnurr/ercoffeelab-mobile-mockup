@@ -312,18 +312,37 @@ create policy "Create own orders" on public.orders for insert with check (auth.u
 
 create policy "View own order_items" on public.order_items for select
   using (exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
+create policy "Create own order_items" on public.order_items for insert
+  with check (exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
+
 create policy "View own order_item_addons" on public.order_item_addons for select
   using (exists (
     select 1 from public.order_items oi
     join public.orders o on o.id = oi.order_id
     where oi.id = order_item_id and o.user_id = auth.uid()
   ));
+create policy "Create own order_item_addons" on public.order_item_addons for insert
+  with check (exists (
+    select 1 from public.order_items oi
+    join public.orders o on o.id = oi.order_id
+    where oi.id = order_item_id and o.user_id = auth.uid()
+  ));
+
 create policy "View own order_status_logs" on public.order_status_logs for select
   using (exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
+create policy "Create own order_status_logs" on public.order_status_logs for insert
+  with check (exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
 
 create policy "View own loyalty_account" on public.loyalty_accounts for select using (auth.uid() = user_id);
+create policy "Create own loyalty_account" on public.loyalty_accounts for insert
+  with check (auth.uid() = user_id);
+create policy "Update own loyalty_account" on public.loyalty_accounts for update
+  using (auth.uid() = user_id);
+
 create policy "View own point_transactions" on public.point_transactions for select
   using (exists (select 1 from public.loyalty_accounts la where la.id = loyalty_account_id and la.user_id = auth.uid()));
+create policy "Create own point_transactions" on public.point_transactions for insert
+  with check (exists (select 1 from public.loyalty_accounts la where la.id = loyalty_account_id and la.user_id = auth.uid()));
 create policy "View own reward_redemptions" on public.reward_redemptions for select
   using (exists (select 1 from public.loyalty_accounts la where la.id = loyalty_account_id and la.user_id = auth.uid()));
 

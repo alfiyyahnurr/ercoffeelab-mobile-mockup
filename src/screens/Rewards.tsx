@@ -52,7 +52,8 @@ export const Rewards: React.FC = () => {
   const progressPercent = Math.min(100, Math.round((points / nextTierPoints) * 100));
 
   return (
-    <div className="h-full w-full bg-white flex flex-col pb-24 overflow-y-auto">
+    <div className="h-full w-full bg-white flex flex-col min-h-0">
+      <div className="flex-1 overflow-y-auto min-h-0 pb-32">
       {/* Rewards Header */}
       <div
         className="px-5 pt-6 pb-7 rounded-b-[28px] text-white relative overflow-hidden"
@@ -146,7 +147,7 @@ export const Rewards: React.FC = () => {
       </div>
 
       {/* Voucher Packs */}
-      <div className="px-5 mt-8 mb-6">
+      <div className="px-5 mt-8 mb-8">
         <div className="flex items-center gap-2 mb-3.5">
           <Ticket size={18} color={NAVY} />
           <p className="font-serif text-[16px] font-semibold" style={{ color: NAVY }}>
@@ -202,6 +203,7 @@ export const Rewards: React.FC = () => {
             );
           })}
         </div>
+      </div>
       </div>
     </div>
   );
